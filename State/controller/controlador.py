@@ -13,6 +13,7 @@ class Controlador:
                        "Retângulo" : FerramentaSimples(self, classe_figura = Retangulo),
                         "Oval" : FerramentaSimples(self,classe_figura= Oval),
                         "Círculo": FerramentaSimples(self,classe_figura= Circulo),
+                        "Borracha": FerramentaRabisco(self, classe_figura=Borracha),
                         "Rabisco": FerramentaRabisco(self, classe_figura=Rabisco),
                         "Polígono": FerramentaPoligono(self, classe_figura=Poligono),
                         "Polígono regular":FerramentaPoligonoRegular(self, classe_figura= Poligono)}

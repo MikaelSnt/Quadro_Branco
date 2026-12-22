@@ -1,5 +1,6 @@
 from tkinter import *
 from tkinter.colorchooser import askcolor
+from view.estilo import decorar
 import tkinter as tk
 
 
@@ -21,6 +22,7 @@ class Visao:
         self.menu_poly = IntVar(value=3)
         self.grade = StringVar(value = "Sem grade")
         self.criar_interface()
+        decorar(self)
 
     def criar_interface(self):
 

@@ -91,6 +91,21 @@ class Rabisco(Figuras):
     def atualizar_cor(self, cor_borda, cor_preenchimento):
         self.cor_preenchimento = cor_preenchimento
         self.cor_original = cor_preenchimento
+
+@dataclass
+class Borracha(Rabisco):
+    def desenhar(self, canvas):
+        if len(self.pontos) >= 4:
+            canvas.create_line(self.pontos, fill="white", width=self.espessura * 2 + 4,
+                               capstyle="round", joinstyle="round")
+    # o traço da borracha não pode ser selecionado nem recolorido
+    def identificar(self, x, y):
+        return False
+    def limites(self):
+        return (-1, -1, 100000, 100000)
+    def atualizar_cor(self, cor_borda, cor_preenchimento):
+        pass
+
 @dataclass
 class Linha(Figuras):
     x1 : int
@@ -392,7 +407,8 @@ class Modelo:
                     "Circulo": Circulo,
                     "Rabisco": Rabisco,
                     "Poligono": Poligono,
-                    "FiguraComposta": FiguraComposta
+                    "FiguraComposta": FiguraComposta,
+                    "Borracha": Borracha
                 }
 
                 for item in dados_carregados:
