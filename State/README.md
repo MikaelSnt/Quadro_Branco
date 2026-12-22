@@ -1,6 +1,6 @@
 # Quadro Branco
 
-![Banner do Quadro Branco](banner.png)
+![Banner do Quadro Branco](banner_quadrobranco.jpeg)
 
 Aplicativo desktop de desenho vetorial feito em Python + Tkinter, seguindo a arquitetura MVC (Model–View–Controller) e com interface personalizada em estilo pixel art.
 
