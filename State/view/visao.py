@@ -1,19 +1,34 @@
+import os
+import sys
+import tkinter as tk
 from tkinter import *
 from tkinter.colorchooser import askcolor
 from view.estilo import decorar
-import tkinter as tk
 
 
+def _recurso_raiz(rel_path):
+    if hasattr(sys, "_MEIPASS"):
+        base = sys._MEIPASS
+    else:
+        # visao.py fica em State/view/ -> sobe um nível para State/
+        base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    return os.path.join(base, rel_path)
 
 
 class Visao:
     def __init__(self, janela):
         self.janela = janela
-        self.janela.title("Aplicativo_MMD")
-        
+        self.janela.title("Quadro Branco")
+
+        ico_path = _recurso_raiz("icone.ico")
+        if os.path.exists(ico_path):
+            try:
+                self.janela.iconbitmap(ico_path)
+            except Exception:
+                pass
+
         self.altura = 800
         self.largura = 600
-
         self.tipo_figura = StringVar(value= "Rabisco")
         self.menu_tamanho = StringVar(value="Tamanho do Desenho")
         self.cor_borda = StringVar(value="black")

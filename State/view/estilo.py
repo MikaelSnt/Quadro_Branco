@@ -100,19 +100,18 @@ def decorar(v):
     atualizar()
 
 
+
 def mostrar_capa(j):
-    capa = Canvas(j, highlightthickness=0)
-    capa.place(x=0, y=0, relwidth=1, relheight=1)
-    capa.imagem = img("capa")
-    capa.create_image(0, 0, image=capa.imagem, anchor="nw")
-    borda = capa.create_rectangle(474, 554, 806, 644, outline="", width=4)
+        capa = Canvas(j, highlightthickness=0)
+        capa.place(x=0, y=0, relwidth=1, relheight=1)
+        capa.imagem = img("capa")
+        capa.create_image(0, 0, image=capa.imagem, anchor="nw")
 
-    def em_cima(e):
-        return 476 <= e.x <= 804 and 556 <= e.y <= 642
+        def em_cima(e):
+            return 476 <= e.x <= 804 and 556 <= e.y <= 642
 
-    def mover(e):
-        capa.config(cursor="hand2" if em_cima(e) else "arrow")
-        capa.itemconfig(borda, outline="white" if em_cima(e) else "")
+        def mover(e):
+            capa.config(cursor="hand2" if em_cima(e) else "arrow")
 
-    capa.bind("<Motion>", mover)
-    capa.bind("<Button-1>", lambda e: capa.destroy() if em_cima(e) else None)
+        capa.bind("<Motion>", mover)
+        capa.bind("<Button-1>", lambda e: capa.destroy() if em_cima(e) else None)

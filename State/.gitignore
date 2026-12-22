@@ -1,0 +1,22 @@
+# Cache e compilados do Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Ambientes virtuais
+.venv/
+venv/
+env/
+
+# Sobras do PyInstaller
+build/
+dist/
+*.spec
+
+# Arquivos do sistema / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Mantém o executável dentro de State versionado (se o .gitignore estiver na raiz Quadro_Branco)
+!State/QuadroBranco.exe

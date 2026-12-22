@@ -153,9 +153,10 @@ class Controlador:
             self.redesenhar()
 
     def exibir_grades(self):
-            linhas = self.modelo.criar_grade(self.visao.largura,self.visao.altura,10)
-            for x1, y1, x2, y2 in linhas:
-                self.visao.canvas.create_line(x1, y1, x2, y2, fill="lightgray")
+        linhas = self.modelo.criar_grade(self.visao.largura, self.visao.altura, 10)
+        for x1, y1, x2, y2 in linhas:
+            self.visao.canvas.create_line(x1, y1, x2, y2, fill="lightgray", tags="grade")
+        self.visao.canvas.tag_lower("grade")
 
     def atualizar_grade(self, *args):
         self.redesenhar()
